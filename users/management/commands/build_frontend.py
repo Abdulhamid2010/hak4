@@ -23,10 +23,21 @@ class Command(BaseCommand):
         if not vite_js.exists():
             raise CommandError('frontend/node_modules topilmadi. Avval npm install qiling.')
 
-        self.stdout.write('Building SPA → static/spa ...')
+        self.stdout.write('Building SPA -> static/spa ...')
         # Find node.exe
         import shutil
+        import os
         node_bin = shutil.which('node')
+        if not node_bin:
+            local_appdata = os.environ.get('LOCALAPPDATA', '')
+            candidates = [
+                Path(local_appdata) / 'cursor-agent' / 'versions' / '2026.08.11-e8db854' / 'node.exe',
+                Path('C:/Program Files/nodejs/node.exe'),
+            ]
+            for c in candidates:
+                if c.exists():
+                    node_bin = str(c)
+                    break
         if not node_bin:
             raise CommandError('node topilmadi')
 

@@ -75,9 +75,7 @@ function MainApp() {
   };
 
   const isTV = activeRole === 'TV_DISPLAY';
-  const shellClass = isTV || activeRole === 'SUPER_ADMIN'
-    ? 'app-shell'
-    : 'app-shell app-shell--light';
+  const shellClass = 'app-shell';
 
   if (isTV) {
     return (
