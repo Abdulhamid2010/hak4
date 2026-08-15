@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+.env
+.DS_Store
+frontend/node_modules/
+node_modules/
+dist/
+.idea/
+.vscode/

@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: medqueue-tashkent
+    runtime: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn medqueue.wsgi:application --bind 0.0.0.0:$PORT"
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "True"
+      - key: PYTHON_VERSION
+        value: 3.13.0
